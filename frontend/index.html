@@ -1,37 +1,30 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>EduTrack -login</title>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#14213d"><title>Sign in | EduTrack</title>
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <header>
-        <main>
-            <h2> Admin Login </h2>
-
-            <form>
-
-                <label for ="email"> Email Address </lablel>
-                <input type="email" id="email" placeholder="Enter your email"
-                    >
-                    <br><br>
-
-                    <label for="password"> Password</lable>
-                    <input type="password" id="password" placeholder="Enter your Password"> 
-                    <br><br>
-
-                    <label for ="remember"> Remember Me</label>
-                    <input type="checkbox" id="Remember">
-                    <br> <br>
-
-                    <a href="#"> Forgot Password? </a>
-                    <br><br>
-
-                    <button type ="submit"> Login </button>
-            </form>
-            
-        </main>
-    </header>
+  <main class="login-page">
+    <section class="login-visual">
+      <div class="login-brand"><div class="brand-mark">E</div><div><div class="brand-name">EduTrack</div><div class="brand-sub">Student management</div></div></div>
+      <div class="login-copy"><div class="eyebrow">One workspace. Better learning.</div><h1>Manage your campus with clarity.</h1><p>Keep student information organised, stay on top of records and make everyday academic administration simpler.</p></div>
+      <div class="login-feature"><span>✦</span><div><strong>Simple. Focused. Organised.</strong><br>Designed for smooth academic operations.</div></div>
+    </section>
+    <section class="login-form-side">
+      <div class="login-card">
+        <div class="eyebrow">Welcome back</div><h2>Admin sign in</h2><p>Enter your details to access the EduTrack dashboard.</p>
+        <form id="loginForm" novalidate>
+          <div class="field"><label for="email">Email address</label><input type="email" id="email" placeholder="admin@example.com" autocomplete="username" required></div>
+          <div class="field"><label for="password">Password</label><input type="password" id="password" placeholder="Enter your password" autocomplete="current-password" required></div>
+          <p class="login-error" id="loginError" role="alert"></p>
+          <button class="btn btn-primary" type="submit">Continue to dashboard <span>→</span></button>
+        </form>
+        <div class="login-note">Demo interface: sign-in currently validates the form only.<br>Secure authentication will be connected through the backend.</div>
+      </div>
+    </section>
+  </main>
+  <script src="js/auth.js"></script>
 </body>
 </html>

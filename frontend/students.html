@@ -1,24 +1,45 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>EduTrack - Students</title>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#14213d">
+  <title>Students | EduTrack</title><link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <header>
-        <h1> EduTrack </h1>
-        <p>Student Management System </p>
-    </header>
-
-    <nav>
-        <a href="dashboard.html"> Dashboard </a>
-        <a href="students.html"> Students</a>
-        <a href="index.html"> Logout</a>
-    </nav>
-
-    <main>
-        
+<div class="app-shell">
+  <aside class="sidebar">
+    <a class="brand" href="dashboard.html"><div class="brand-mark">E</div><div><div class="brand-name">EduTrack</div><div class="brand-sub">Admin workspace</div></div></a>
+    <div class="nav-label">Workspace</div>
+    <a class="nav-link" href="dashboard.html"><span class="nav-icon">▦</span>Dashboard</a>
+    <a class="nav-link active" href="students.html"><span class="nav-icon">♙</span>Students</a>
+    <div class="nav-label" style="margin-top:22px">Coming next</div>
+    <a class="nav-link" href="#" onclick="showToast('Teacher management is planned for a future update.');return false"><span class="nav-icon">♧</span>Teachers</a>
+    <a class="nav-link" href="#" onclick="showToast('Course management is planned for a future update.');return false"><span class="nav-icon">▤</span>Courses</a>
+    <a class="nav-link" href="#" onclick="showToast('Attendance is planned for a future update.');return false"><span class="nav-icon">◷</span>Attendance</a>
+    <div class="sidebar-bottom"><strong>EduTrack Admin</strong>Student Management System<br>Version 1.0 · Demo</div>
+  </aside>
+  <section class="main-area">
+    <header class="topbar"><div class="topbar-left"><button class="mobile-menu" id="mobileMenuButton" aria-label="Open menu">☰</button><div class="breadcrumb">Workspace&nbsp; / &nbsp;<strong>Students</strong></div></div><div class="top-actions"><span class="top-date">Student directory</span><div class="avatar">AD</div></div></header>
+    <main class="page-content">
+      <div class="page-heading"><div><div class="eyebrow">Directory</div><h1>Student management</h1><p>Add, search and manage student information in one place.</p></div><button class="btn btn-primary" id="addStudentButton">＋ Add student</button></div>
+      <div class="toolbar"><div class="search-box"><span class="search-symbol">⌕</span><input type="search" id="searchInput" placeholder="Search by name, email or course..."></div><select id="courseFilter" aria-label="Filter by course"><option value="">All courses</option></select><button class="btn btn-light" id="exportButton">↓ Export CSV</button></div>
+      <section class="panel table-panel"><div class="panel-header"><div><h2 class="panel-title">All students</h2><div class="panel-subtitle" id="studentCountLabel">Loading records...</div></div><span class="pill">Live database</span></div>
+        <div class="table-wrap"><table class="data-table"><thead><tr><th>Student</th><th>Course</th><th>Age</th><th>Status</th><th>Actions</th></tr></thead><tbody id="studentsTableBody"><tr><td colspan="5"><div class="empty-state">Loading student records...</div></td></tr></tbody></table></div>
+        <div class="table-footer"><span>Student records are loaded from MongoDB through the Express API.</span><span id="footerCount"> </span></div>
+      </section>
     </main>
+  </section>
+</div>
+<div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal"><div class="modal-head"><h2 id="modalTitle">Add new student</h2><button class="close-btn" id="closeModal" aria-label="Close">×</button></div>
+    <form id="studentForm"><div class="form-grid">
+      <div class="field full"><label for="studentName">Full name</label><input id="studentName" type="text" placeholder="e.g. Ananya Sharma" required maxlength="80"></div>
+      <div class="field full"><label for="studentEmail">Email address</label><input id="studentEmail" type="email" placeholder="student@example.com" required></div>
+      <div class="field"><label for="studentCourse">Course</label><input id="studentCourse" type="text" placeholder="e.g. B.Tech CSE" required maxlength="60"></div>
+      <div class="field"><label for="studentAge">Age</label><input id="studentAge" type="number" min="1" max="100" placeholder="e.g. 21" required></div>
+    </div><div class="form-actions"><button type="button" class="btn btn-light" id="cancelModal">Cancel</button><button type="submit" class="btn btn-primary">Save student</button></div></form>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script src="js/config.js"></script><script src="js/students.js"></script>
 </body>
 </html>
