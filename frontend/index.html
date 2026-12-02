@@ -1,30 +1,33 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#14213d"><title>Sign in | EduTrack</title>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#14213d">
+  <title>Sign in | EduTrack</title>
   <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
-  <main class="login-page">
-    <section class="login-visual">
-      <div class="login-brand"><div class="brand-mark">E</div><div><div class="brand-name">EduTrack</div><div class="brand-sub">Student management</div></div></div>
-      <div class="login-copy"><div class="eyebrow">One workspace. Better learning.</div><h1>Manage your campus with clarity.</h1><p>Keep student information organised, stay on top of records and make everyday academic administration simpler.</p></div>
-      <div class="login-feature"><span>✦</span><div><strong>Simple. Focused. Organised.</strong><br>Designed for smooth academic operations.</div></div>
+<body data-page="login">
+  <main class="auth-page">
+    <section class="auth-visual">
+      <div class="brand"><div class="brand-mark">E</div><div><div class="brand-name">EduTrack</div><div class="brand-sub">Student management</div></div></div>
+      <div class="auth-copy"><div class="eyebrow" id="instName">One workspace. Better learning.</div><h1>Manage admissions, fees and attendance in one place.</h1><p>A secure student management system with role-based access for admins, staff and students.</p></div>
+      <div class="auth-points"><div><span>✓</span>Secure sign-in with encrypted passwords</div><div><span>✓</span>Fee structure, payments and printable receipts</div><div><span>✓</span>Live data stored in MongoDB</div></div>
     </section>
-    <section class="login-form-side">
-      <div class="login-card">
-        <div class="eyebrow">Welcome back</div><h2>Admin sign in</h2><p>Enter your details to access the EduTrack dashboard.</p>
-        <form id="loginForm" novalidate>
-          <div class="field"><label for="email">Email address</label><input type="email" id="email" placeholder="admin@example.com" autocomplete="username" required></div>
-          <div class="field"><label for="password">Password</label><input type="password" id="password" placeholder="Enter your password" autocomplete="current-password" required></div>
-          <p class="login-error" id="loginError" role="alert"></p>
-          <button class="btn btn-primary" type="submit">Continue to dashboard <span>→</span></button>
-        </form>
-        <div class="login-note">Demo interface: sign-in currently validates the form only.<br>Secure authentication will be connected through the backend.</div>
-      </div>
-    </section>
+    <section class="auth-side"><div class="auth-card">
+      <div class="eyebrow">Welcome back</div><h2>Sign in to EduTrack</h2><p>Enter your account details to continue.</p>
+      <div class="form-error hidden" id="msg" role="alert"></div>
+      <form id="loginForm" novalidate>
+        <div class="field"><label for="email">Email address</label><input type="email" id="email" placeholder="you@example.com" autocomplete="username" required></div>
+        <div class="field"><label for="password">Password</label><div class="pw-wrap"><input type="password" id="password" placeholder="Enter your password" autocomplete="current-password" required><button type="button" class="pw-toggle">Show</button></div></div>
+        <div class="auth-links"><label class="check"><input type="checkbox" id="remember"> Remember me</label><a href="forgot.html">Forgot password?</a></div>
+        <button class="btn btn-primary btn-block" type="submit" id="submitBtn">Sign in</button>
+      </form>
+      <div class="auth-foot" id="regLine">New here? <a href="register.html">Create an account</a></div>
+      <div class="demo-box"><b>Demo accounts</b> (after running <code>npm run seed</code>)<br>
+        <button type="button" data-fill="admin@edutrack.com|Admin@123">Admin · admin@edutrack.com</button><br>
+        <button type="button" data-fill="staff@edutrack.com|Staff@123">Staff · staff@edutrack.com</button><br>
+        <button type="button" data-fill="student@edutrack.com|Student@123">Student · student@edutrack.com</button></div>
+    </div></section>
   </main>
-  <script src="js/auth.js"></script>
+  <script src="js/config.js"></script><script src="js/common.js"></script><script src="js/auth.js"></script>
 </body>
 </html>

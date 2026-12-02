@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#14213d">
+  <title>Reset password | EduTrack</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="reset">
+  <main class="auth-page">
+    <section class="auth-visual">
+      <div class="brand"><div class="brand-mark">E</div><div><div class="brand-name">EduTrack</div><div class="brand-sub">Student management</div></div></div>
+      <div class="auth-copy"><div class="eyebrow" id="instName">One workspace. Better learning.</div><h1>Manage admissions, fees and attendance in one place.</h1><p>A secure student management system with role-based access for admins, staff and students.</p></div>
+      <div class="auth-points"><div><span>✓</span>Secure sign-in with encrypted passwords</div><div><span>✓</span>Fee structure, payments and printable receipts</div><div><span>✓</span>Live data stored in MongoDB</div></div>
+    </section>
+    <section class="auth-side"><div class="auth-card">
+      <div class="eyebrow">Account recovery</div><h2>Set a new password</h2><p>Choose a strong password you have not used before.</p>
+      <div class="form-error hidden" id="msg" role="alert"></div><div class="form-ok hidden" id="ok"></div>
+      <form id="resetForm" novalidate>
+        <div class="field"><label for="password">New password</label><div class="pw-wrap"><input type="password" id="password" placeholder="Min 8 chars, letter + number" autocomplete="new-password" required><button type="button" class="pw-toggle">Show</button></div><div class="strength"><i id="strengthBar"></i></div></div>
+        <div class="field"><label for="confirm">Confirm new password</label><input type="password" id="confirm" autocomplete="new-password" required></div>
+        <button class="btn btn-primary btn-block" type="submit" id="submitBtn">Update password</button>
+      </form>
+      <div class="auth-foot"><a href="index.html">← Back to sign in</a></div>
+    </div></section>
+  </main>
+  <script src="js/config.js"></script><script src="js/common.js"></script><script src="js/auth.js"></script>
+</body>
+</html>
