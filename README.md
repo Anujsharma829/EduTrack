@@ -1,3 +1,8 @@
+<img width="1832" height="1032" alt="Screenshot 2026-12-02 130648" src="https://github.com/user-attachments/assets/33f4525b-c84d-49c2-ba6e-00c34af37519" />
+<img width="1836" height="1032" alt="Screenshot 2026-12-02 130606" src="https://github.com/user-attachments/assets/c4d7ad13-bfd7-4b4b-8362-7fede621ff60" />
+<img width="1852" height="1030" alt="Screenshot 2026-12-02 130539" src="https://github.com/user-attachments/assets/520f79ac-fa89-4902-8614-48d836e13f37" />
+<img width="1831" height="1033" alt="Screenshot 2026-12-02 130514" src="https://github.com/user-attachments/assets/492c9b02-2fc4-47c8-90d4-fc8739020fae" />
+
 # EduTrack – Student Management System (MERN-style: Express + MongoDB + Vanilla JS)
 
 A complete, role-based student management system with secure authentication, fee management and a live database viewer.
